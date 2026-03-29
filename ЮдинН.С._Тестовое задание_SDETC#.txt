@@ -1,0 +1,32 @@
+===================================================
+Repository: https://github.com/nicky2pc/server-pool
+===================================================
+
+
+
+
+Projects:
+  ServerPool.Application   - business logic, interfaces, DTOs
+  ServerPool.Infrastructure - EF Core repository, background service
+  ServerPool.API           - controllers, DI, configuration
+  ServerPool.Tests         - 14 unit tests
+
+Endpoints:
+  POST   /api/servers               - add server (isOn: true/false)
+  GET    /api/servers/available     - list free servers (minRamGb, minDiskGb, minCpuCores, osName)
+  POST   /api/servers/{id}/rent     - rent server by ID (body: {"rentedBy":"user"})
+  POST   /api/servers/{id}/release  - release server
+  GET    /api/servers/{id}/status   - get status and isReady flag
+
+Server states:
+  Off     - available, powered off
+  Booting - starting up (5 min), reserved for the renter
+  Ready   - available, powered on
+  Rented  - in use, auto-released after 20 min
+
+Concurrency: SELECT FOR UPDATE NOWAIT prevents double-rent under concurrent requests.
+
+Run: docker compose up --build
+Swagger: http://localhost:8080/swagger
+
+

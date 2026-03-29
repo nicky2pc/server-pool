@@ -1,0 +1,34 @@
+[
+  {
+    "name": "srv-linux-01",
+    "osName": "Ubuntu 22.04 LTS",
+    "ramGb": 16,
+    "diskGb": 500,
+    "cpuCores": 8,
+    "status": "Ready"
+  },
+  {
+    "name": "srv-linux-02",
+    "osName": "Ubuntu 22.04 LTS",
+    "ramGb": 32,
+    "diskGb": 1000,
+    "cpuCores": 16,
+    "status": "Ready"
+  },
+  {
+    "name": "srv-win-01",
+    "osName": "Windows Server 2022",
+    "ramGb": 64,
+    "diskGb": 2000,
+    "cpuCores": 32,
+    "status": "Off"
+  },
+  {
+    "name": "srv-win-02",
+    "osName": "Windows Server 2022",
+    "ramGb": 8,
+    "diskGb": 256,
+    "cpuCores": 4,
+    "status": "Off"
+  }
+]
